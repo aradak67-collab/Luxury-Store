@@ -1,0 +1,327 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: May 10, 2026 at 03:19 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `luxury_store`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `brands`
+--
+
+CREATE TABLE `brands` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) DEFAULT NULL,
+  `country` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `brands`
+--
+
+INSERT INTO `brands` (`id`, `name`, `country`) VALUES
+(1, 'Stussy', 'USA'),
+(2, 'Essentials', 'USA'),
+(3, 'BAPE', 'Japan'),
+(4, 'Supreme', 'USA'),
+(5, 'Off-White', 'Italy'),
+(11, 'Vlone', 'USA');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cart`
+--
+
+CREATE TABLE `cart` (
+  `id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`id`, `name`) VALUES
+(1, 'T-Shirt'),
+(2, 'Hoodie\r\n'),
+(3, 'Jacket'),
+(4, 'Pants'),
+(5, 'Accessories');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `orders`
+--
+
+CREATE TABLE `orders` (
+  `id` int(11) NOT NULL,
+  `customer_name` varchar(255) NOT NULL,
+  `total_price` decimal(10,2) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `user_id` int(11) NOT NULL,
+  `address` text NOT NULL,
+  `status` varchar(20) DEFAULT 'Pending'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`id`, `customer_name`, `total_price`, `created_at`, `user_id`, `address`, `status`) VALUES
+(1, 'yok', 16200.00, '2026-04-23 12:03:17', 0, '', 'Pending'),
+(2, 'yok', 10000.00, '2026-04-23 12:39:00', 0, '', 'Pending'),
+(3, '', 2500.00, '2026-04-23 12:47:54', 1, 'eieieiei', 'Pending'),
+(4, '', 2500.00, '2026-04-23 12:48:07', 1, 'eieieiei', 'Pending'),
+(5, '', 0.00, '2026-04-23 12:48:15', 1, 'eieieiei', 'Pending'),
+(6, '', 2500.00, '2026-04-23 12:49:02', 1, 'eieieiei', 'Pending'),
+(7, '', 2500.00, '2026-04-23 12:53:16', 1, 'eieieiei', 'Pending'),
+(8, '', 2500.00, '2026-04-23 12:58:53', 1, 'eieieiei', 'Pending'),
+(9, '', 15000.00, '2026-04-23 12:59:06', 1, 'eieieiei', 'Pending'),
+(11, '', 2500.00, '2026-04-23 15:57:01', 1, 'eieieiei', 'Pending'),
+(12, '', 5700.00, '2026-04-23 15:57:25', 1, 'eieieiei', 'Pending'),
+(13, '', 2500.00, '2026-04-24 14:07:23', 1, 'eieieiei', 'Pending'),
+(14, '', 15000.00, '2026-04-24 14:07:44', 1, 'eieieiei', 'Pending'),
+(15, '', 2500.00, '2026-04-24 15:54:05', 1, 'eieieiei', 'Pending'),
+(16, '', 6500.00, '2026-04-25 14:31:51', 1, 'eieieiei', 'Completed'),
+(17, '', 3200.00, '2026-04-25 14:31:35', 1, 'eieieiei', 'Completed'),
+(18, '', 4990.00, '2026-05-09 15:56:15', 1, 'eieieiei', 'processing'),
+(19, '', 11490.00, '2026-05-09 15:56:12', 5, 'gsfgsgfsgsgs', 'delivered'),
+(20, '', 39990.00, '2026-05-09 15:56:18', 6, 'test', 'completed'),
+(21, '', 2500.00, '2026-05-08 19:29:15', 6, 'test', 'pending'),
+(22, '', 2500.00, '2026-05-08 19:30:05', 6, 'test', 'pending'),
+(23, '', 2500.00, '2026-05-08 19:30:24', 6, 'test', 'pending'),
+(24, '', 2500.00, '2026-05-09 15:56:28', 6, 'test', 'processing'),
+(25, '', 5000.00, '2026-05-09 15:56:25', 6, 'test', 'shipped'),
+(26, '', 3200.00, '2026-05-09 15:56:22', 6, 'test', 'completed');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `order_items`
+--
+
+CREATE TABLE `order_items` (
+  `id` int(11) NOT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT NULL,
+  `quantity` int(11) DEFAULT NULL,
+  `price` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`id`, `order_id`, `product_id`, `quantity`, `price`) VALUES
+(1, 11, 1, 1, 2500),
+(2, 12, 4, 1, 3200),
+(3, 12, 1, 1, 2500),
+(4, 13, 1, 1, 2500),
+(5, 14, 3, 1, 15000),
+(6, 15, 1, 1, 2500),
+(7, 16, 2, 1, 6500),
+(8, 17, 4, 1, 3200),
+(9, 18, 12, 1, 4990),
+(10, 19, 2, 1, 6500),
+(11, 19, 12, 1, 4990),
+(12, 20, 13, 1, 39990),
+(13, 21, 1, 1, 2500),
+(14, 22, 1, 1, 2500),
+(15, 23, 1, 1, 2500),
+(16, 24, 1, 1, 2500),
+(17, 25, 1, 2, 2500),
+(18, 26, 4, 1, 3200);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `products`
+--
+
+CREATE TABLE `products` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `category_id` int(11) NOT NULL,
+  `price` decimal(10,2) NOT NULL,
+  `size` varchar(10) NOT NULL,
+  `stock` int(11) NOT NULL,
+  `description` text NOT NULL,
+  `image` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `products`
+--
+
+INSERT INTO `products` (`id`, `name`, `category_id`, `price`, `size`, `stock`, `description`, `image`) VALUES
+(1, 'Stussy Basic Logo Tee', 1, 2500.00, 'M', 3, 'Classic Stussy logo t-shirt', '1778342144212_stussy-basic-stussy-t-shirt-black-2021-1.jpg'),
+(2, 'Essentials Hoodie Cream', 2, 6500.00, 'L', 2, 'Oversized essentials hoodie', '1778342128247_essencream.png'),
+(3, 'BAPE Shark Hoodie', 2, 15000.00, 'M', 0, 'Iconic shark hoodie', '1778342103681_bape.png'),
+(4, 'Stussy 8 Ball Tee', 1, 3200.00, 'L', 4, 'Stussy 8 ball graphic tee', '1778342119915_stussy-8-ball-tee-white-2.jpg'),
+(11, 'Vlone Staple Logo Black Purple', 2, 2990.00, 'S', 3, '', '1778342091618_vlone-staple-logo-black-purple-2.jpg'),
+(12, 'Fear of God Essentials Hoodie Light Oatmeal (SS22)', 2, 4990.00, 'L', 7, '', '1778342081557_image.png'),
+(13, 'Bape x Sanrio Characters Hello Kitty Camo Full Zip Hoodie Pink', 2, 39990.00, 'L', 3, '', '1778319131406_image1.png');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `address` text NOT NULL,
+  `role` varchar(20) DEFAULT 'user'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `name`, `email`, `password`, `address`, `role`) VALUES
+(7, 'Yok', 'yok@gmail.com', '$2b$10$bqESnr8eAwQUlh0UpkOPg.Fl6mWVmhj.D2yU3iGDnyDDewsjtKT1q', 'baannongyok', 'user'),
+(8, 'admin', 'admin@gmail.com', '$2b$10$0mtnQAXPCGCDlN43ASq6GeVVAeXQOhK.r/4Iec6n84uTUqAu6pl1u', 'admin', 'admin');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `brands`
+--
+ALTER TABLE `brands`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `cart`
+--
+ALTER TABLE `cart`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `orders`
+--
+ALTER TABLE `orders`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `order_items`
+--
+ALTER TABLE `order_items`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `products`
+--
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `category_id` (`category_id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `brands`
+--
+ALTER TABLE `brands`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+
+--
+-- AUTO_INCREMENT for table `cart`
+--
+ALTER TABLE `cart`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
+
+--
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `orders`
+--
+ALTER TABLE `orders`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+
+--
+-- AUTO_INCREMENT for table `order_items`
+--
+ALTER TABLE `order_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT for table `products`
+--
+ALTER TABLE `products`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `products`
+--
+ALTER TABLE `products`
+  ADD CONSTRAINT `products_ibfk_2` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
